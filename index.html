@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cryptographic Compiler</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Cryptographic Compiler</h1>
+    </header>
+    <main>
+        <section id="compiler-ui">
+            <h2>Input Your Code</h2>
+            <textarea id="code-input" placeholder="Enter your code here..." rows="10" cols="50" aria-label="Code Input Area"></textarea>
+
+            <div class="controls">
+                <button id="compile-btn">Compile</button>
+                <label for="verification-checkbox">
+                    <input type="checkbox" id="verification-checkbox" aria-label="Enable Formal Verification"> Enable Verification
+                </label>
+            </div>
+
+            <h2>Compiler Output</h2>
+            <pre id="compiler-output" aria-live="polite">Your output will appear here...</pre>
+
+            <h2>Verification Results</h2>
+            <pre id="verification-output" aria-live="polite">Verification results will be displayed here...</pre>
+        </section>
+    </main>
+
+    <script>
+        // State management
+        const state = {
+            inputCode: '',
+            compiledOutput: '',
+            verificationEnabled: false,
+            verificationResults: ''
+        };
+
+        // DOM elements
+        const codeInput = document.getElementById('code-input');
+        const compileBtn = document.getElementById('compile-btn');
+        const verificationCheckbox = document.getElementById('verification-checkbox');
+        const compilerOutput = document.getElementById('compiler-output');
+        const verificationOutput = document.getElementById('verification-output');
+        
+        // Core algorithm: Simple substitution cipher for demonstration (Caesar cipher)
+        function compileCode(input) {
+            const shift = 3;
+            return input.split('').map(char => {
+                if (/[a-z]/.test(char)) {
+                    return String.fromCharCode((char.charCodeAt(0) - 97 + shift) % 26 + 97);
+                } else if (/[A-Z]/.test(char)) {
+                    return String.fromCharCode((char.charCodeAt(0) - 65 + shift) % 26 + 65);
+                } else {
+                    return char;
+                }
+            }).join('');
+        }
+
+        // Formal verification: Check if output matches expected properties (dummy example)
+        function verifyOutput(output) {
+            const isValid = /^[a-zA-Z0-9\s]*$/.test(output);
+            return isValid ? 'Verification Passed' : 'Verification Failed: Invalid characters in output';
+        }
+
+        // Event listeners
+        codeInput.addEventListener('input', (e) => {
+            state.inputCode = e.target.value;
+        });
+
+        verificationCheckbox.addEventListener('change', (e) => {
+            state.verificationEnabled = e.target.checked;
+        });
+
+        compileBtn.addEventListener('click', () => {
+            if (!state.inputCode.trim()) {
+                compilerOutput.textContent = 'Error: Input code cannot be empty';
+                verificationOutput.textContent = '';
+                return;
+            }
+
+            // Simulating backend call and processing
+            state.compiledOutput = compileCode(state.inputCode);
+            compilerOutput.textContent = state.compiledOutput;
+
+            if (state.verificationEnabled) {
+                state.verificationResults = verifyOutput(state.compiledOutput);
+                verificationOutput.textContent = state.verificationResults;
+            } else {
+                verificationOutput.textContent = 'Verification not enabled';
+            }
+
+            // Information-theoretic analysis
+            updateInfoTheory(state.compiledOutput);
+        });
+    </script>
+</body>
+</html>
